@@ -183,10 +183,9 @@ class MarkdownConverter(object):
         # normalize whitespace if we're not inside a preformatted element
         if not el.find_parent('pre'):
             if self.options['wrap']:
-                text = all_whitespace_re.sub(' ', text)
+                pass
             else:
                 text = newline_whitespace_re.sub('\n', text)
-                text = whitespace_re.sub(' ', text)
 
         # escape special characters if we're not inside a preformatted or code element
         if not el.find_parent(['pre', 'code', 'kbd', 'samp']):
