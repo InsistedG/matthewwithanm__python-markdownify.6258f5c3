@@ -379,8 +379,6 @@ class MarkdownConverter(object):
         else:
             depth = -1
             while el:
-                if el.name == 'ul':
-                    depth += 1
                 el = el.parent
             bullets = self.options['bullets']
             bullet = bullets[depth % len(bullets)]
