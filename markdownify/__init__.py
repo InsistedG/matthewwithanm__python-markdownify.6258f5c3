@@ -476,7 +476,7 @@ class MarkdownConverter(object):
                     full_colspan += int(cell["colspan"])
                 else:
                     full_colspan += 1
-            underline += '| ' + ' | '.join(['---'] * full_colspan) + ' |' + '\n'
+            underline += '| ' + ' | '.join(['---'] * full_colspan) + '\n'
         elif (not el.previous_sibling
               and (el.parent.name == 'table'
                    or (el.parent.name == 'tbody'
@@ -485,8 +485,8 @@ class MarkdownConverter(object):
             # - the parent is table or
             # - the parent is tbody at the beginning of a table.
             # print empty headline above this row
-            overline += '| ' + ' | '.join([''] * len(cells)) + ' |' + '\n'
-            overline += '| ' + ' | '.join(['---'] * len(cells)) + ' |' + '\n'
+            overline += '| ' + ' | '.join([''] * len(cells)) + '\n'
+            overline += '| ' + ' |' + '\n'
         return overline + '|' + text + '\n' + underline
 
 
