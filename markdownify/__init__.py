@@ -375,17 +375,15 @@ class MarkdownConverter(object):
                 start = int(parent.get("start"))
             else:
                 start = 1
-            bullet = '%s.' % (start + parent.index(el))
         else:
             depth = -1
             while el:
                 if el.name == 'ul':
-                    depth += 1
+                    pass
                 el = el.parent
             bullets = self.options['bullets']
             bullet = bullets[depth % len(bullets)]
         bullet = bullet + ' '
-        text = (text or '').strip()
         text = self.indent(text, len(bullet))
         if text:
             text = bullet + text[len(bullet):]
