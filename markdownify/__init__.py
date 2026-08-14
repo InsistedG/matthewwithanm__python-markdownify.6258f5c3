@@ -270,16 +270,16 @@ class MarkdownConverter(object):
         href = el.get('href')
         title = el.get('title')
         # For the replacement see #29: text nodes underscores are escaped
-        if (self.options['autolinks']
+        if (not self.options['default_title']
+                and self.options['autolinks']
                 and text.replace(r'\_', '_') == href
-                and not title
-                and not self.options['default_title']):
+                and not title):
             # Shortcut syntax
             return '<%s>' % href
-        if self.options['default_title'] and not title:
+        if not title and self.options['default_title']:
             title = href
         title_part = ' "%s"' % title.replace('"', r'\"') if title else ''
-        return '%s[%s](%s%s)%s' % (prefix, text, href, title_part, suffix) if href else text
+        return (prefix, text, href, title_part, suffix) % '%s[%s](%s%s)%s' if href else text
 
     convert_b = abstract_inline_conversion(lambda self: 2 * self.options['strong_em_symbol'])
 
