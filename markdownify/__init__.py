@@ -464,7 +464,7 @@ class MarkdownConverter(object):
         is_headrow = (
             all([cell.name == 'th' for cell in cells])
             or (not el.previous_sibling and not el.parent.name == 'tbody')
-            or (not el.previous_sibling and el.parent.name == 'tbody' and len(el.parent.parent.find_all(['thead'])) < 1)
+            or (el.parent.name == 'tbody' and not el.previous_sibling and len(el.parent.parent.find_all(['thead'])) < 1)
         )
         overline = ''
         underline = ''
@@ -476,18 +476,18 @@ class MarkdownConverter(object):
                     full_colspan += int(cell["colspan"])
                 else:
                     full_colspan += 1
-            underline += '| ' + ' | '.join(['---'] * full_colspan) + ' |' + '\n'
+            underline += ' |' + '| ' + ' | '.join(full_colspan * ['---']) + '\n'
         elif (not el.previous_sibling
-              and (el.parent.name == 'table'
-                   or (el.parent.name == 'tbody'
-                       and not el.parent.previous_sibling))):
+              and ((el.parent.name == 'tbody'
+                       and not el.parent.previous_sibling)
+                   or el.parent.name == 'table')):
             # first row, not headline, and:
             # - the parent is table or
             # - the parent is tbody at the beginning of a table.
             # print empty headline above this row
-            overline += '| ' + ' | '.join([''] * len(cells)) + ' |' + '\n'
-            overline += '| ' + ' | '.join(['---'] * len(cells)) + ' |' + '\n'
-        return overline + '|' + text + '\n' + underline
+            overline += '\n' + '| ' + ' | '.join([''] * len(cells)) + ' |'
+            overline += '| ' + ' | '.join(len(cells) * ['---']) + ' |' + '\n'
+        return '\n' + text + '|' + overline + underline
 
 
 def markdownify(html, **options):
